@@ -1,0 +1,25 @@
+// Fondo de gimnasio. Escena de 2400x1000 con el piso en y=760; se escala y recorta en cada formato.
+const L='#0b0d11';
+const db=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-30" y="-8" width="60" height="16" fill="#aeb6c1"/>${[-1,1].map(k=>`<rect x="${k*40-17}" y="-31" width="34" height="62" rx="8" fill="#4d5662" stroke="${L}" stroke-width="4"/><rect x="${k*40-9}" y="-23" width="7" height="46" rx="3" fill="#7d8794"/>`).join('')}</g>`;
+const rackDB=x=>`<g transform="translate(${x},0)"><path d="M0,430V770M520,430V770" stroke="#59626f" stroke-width="22"/>${[500,610,720].map((y,i)=>`${[0,1,2,3].map(k=>db(68+k*128,y-38,.98-i*-.03)).join('')}<rect x="-16" y="${y}" width="552" height="20" rx="4" fill="#69737f" stroke="${L}" stroke-width="4"/>`).join('')}</g>`;
+const plate=(x,y,h,w,c='#4d5662')=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="9" fill="${c}" stroke="${L}" stroke-width="4"/>`;
+const rackSQ=x=>`<g transform="translate(${x},0)"><path d="M70,190V770M430,190V770" stroke="#6b7582" stroke-width="30"/><path d="M54,205H446M20,768H140M360,768H480" stroke="#7d8794" stroke-width="28"/>${Array.from({length:13},(_,i)=>`<circle cx="70" cy="${250+i*38}" r="5" fill="${L}"/><circle cx="430" cy="${250+i*38}" r="5" fill="${L}"/>`).join('')}<path d="M-90,400H590" stroke="#c3cad3" stroke-width="13"/>${plate(-20,400,210,34)}${plate(-58,400,160,26,'#69737f')}${plate(520,400,210,34)}${plate(558,400,160,26,'#69737f')}<path d="M110,700H390" stroke="#59626f" stroke-width="16"/></g>`;
+const bag=x=>`<g transform="translate(${x},0)"><path d="M0,0V170M-34,232L0,160L34,232" fill="none" stroke="#8b95a2" stroke-width="7"/><rect x="-62" y="228" width="124" height="360" rx="34" fill="#3d454f" stroke="${L}" stroke-width="5"/><path d="M-62,300H62M-62,520H62" stroke="#a9b2bd" stroke-width="12"/><path d="M-36,262V556" stroke="#5d6773" stroke-width="12" stroke-linecap="round"/></g>`;
+const kb=(x,s)=>`<g transform="translate(${x},790) scale(${s})"><path d="M-30,-60C-46,-122 46,-122 30,-60" fill="none" stroke="#7d8794" stroke-width="15"/><circle r="46" cy="-34" fill="#4d5662" stroke="${L}" stroke-width="4"/><path d="M-24,-52Q-14,-66 0,-68" stroke="#97a1ad" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+const lamp=(x,w)=>`<path d="M${x-w/2+40},0V52M${x+w/2-40},0V52" stroke="#4d5662" stroke-width="5"/><path d="M${x-w/2},60H${x+w/2}L${x+w/2+190},760H${x-w/2-190}Z" fill="url(#haz)"/><rect x="${x-w/2}" y="50" width="${w}" height="20" rx="10" fill="#fff"/>`;
+// w,h: lienzo; s: escala; ox: x de la escena que cae en 0; piso: y del piso en el lienzo; foco: luz detrás del personaje
+module.exports=(w,h,{s=1,ox=0,piso,foco:[fx,fy,fr],izq=0,blur=2.2})=>`<svg class="bg" viewBox="0 0 ${w} ${h}"><defs>
+<linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20252c"/><stop offset="1" stop-color="#3a424d"/></linearGradient>
+<linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c323b"/><stop offset="1" stop-color="#0e1014"/></linearGradient>
+<linearGradient id="haz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="foco" gradientUnits="userSpaceOnUse" cx="${fx}" cy="${fy}" r="${fr}"><stop offset="0" stop-color="#e9eef4" stop-opacity=".55"/><stop offset=".55" stop-color="#aab4c0" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="vin" gradientUnits="userSpaceOnUse" cx="${fx}" cy="${fy}" r="${Math.max(w,h)*.85}"><stop offset=".35" stop-color="#080a0d" stop-opacity="0"/><stop offset="1" stop-color="#080a0d" stop-opacity=".7"/></radialGradient>
+<linearGradient id="izq"><stop offset="0" stop-color="#090b0e" stop-opacity=".6"/><stop offset=".45" stop-color="#090b0e" stop-opacity=".5"/><stop offset=".68" stop-color="#090b0e" stop-opacity="0"/></linearGradient>
+<filter id="bl" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>
+<g filter="url(#bl)"><rect width="${w}" height="${h}" fill="url(#pared)"/><g transform="translate(${-ox*s},${piso-760*s}) scale(${s})">
+<path d="${Array.from({length:22},(_,r)=>{const y=-640+r*64;return y>760?'':`M-1200,${y}H3600`+Array.from({length:32},(_,k)=>`M${-1200+k*150+(r%2)*75},${y}v64`).join('')}).join('')}" stroke="#171b20" stroke-width="4" opacity=".55"/>
+<rect x="-1200" y="760" width="4800" height="1800" fill="url(#suelo)"/><path d="M-1200,760H3600" stroke="#8b95a2" stroke-width="9"/>
+<path d="${Array.from({length:41},(_,i)=>`M${1200+(i-20)*150},764L${1200+(i-20)*520},1700`).join('')}M-1200,815H3600M-1200,900H3600M-1200,1040H3600" stroke="#454e5a" stroke-width="4" opacity=".6"/>
+${rackDB(150)}${bag(860)}${rackSQ(1720)}${rackDB(2450)}${rackSQ(-560)}${kb(1050,1)}${kb(1165,.82)}${kb(1590,.9)}
+${lamp(420,380)}${lamp(1200,460)}${lamp(1980,380)}</g></g>
+<rect width="${w}" height="${h}" fill="url(#foco)"/><rect width="${w}" height="${h}" fill="url(#vin)"/>${izq?`<rect width="${w}" height="${h}" fill="url(#izq)"/>`:''}</svg>`;
