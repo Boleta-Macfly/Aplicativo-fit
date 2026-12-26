@@ -1,4 +1,4 @@
-# Mascota: gorila (versión 1)
+# Gorilón, la mascota de Gorilón Fit (versión 2)
 
 Personaje 2D original, dibujado por código como vector.
 
@@ -7,4 +7,4 @@ Personaje 2D original, dibujado por código como vector.
 - `fuente/rig.js`: el personaje articulado (colores, expresiones y poses).
 - `fuente/render.js`: vuelve a generar las imágenes en `fuente/out/`. Requiere Node, Playwright y ffmpeg. Ejecutar desde `fuente/` con `node render.js`.
 
-Pendiente: vista de lado y de espaldas, versiones por rango, giro de muñeca en el curl y nombre del personaje.
+Pendiente: vista de lado, versiones por rango y giro de muñeca en el curl.

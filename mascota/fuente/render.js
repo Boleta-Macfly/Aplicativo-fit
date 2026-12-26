@@ -1,10 +1,10 @@
 const {chromium}=require('playwright');const fs=require('fs');const {execFileSync}=require('child_process');const {svg,poses,curl}=require('./rig.js');
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:1360}});
-const names={saludar:'Bienvenida',celebrar:'Celebrar',regañar:'Regañar',descansar:'Serio'};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2000,height:1360}});
+const names={saludar:'Bienvenida',celebrar:'Celebrar',regañar:'Regañar',dominante:'Dominante',pecho:'Golpe de pecho',espalda:'Espalda plateada'};
 const all={...poses,curl_inicio:curl(0),curl_final:curl(1)};names.curl_inicio='Curl: inicio';names.curl_final='Curl: final';
 fs.rmSync('out',{recursive:true,force:true});fs.mkdirSync('out/f',{recursive:true});
 const sm=(q,w)=>svg(q).replace('width="1000" height="1150"',`width="${w}" height="${w*1.15}"`);
-await p.setContent(`<body style="margin:0;background:#101216;color:#dfe4ea;font:700 26px sans-serif;text-align:center;display:grid;grid-template-columns:repeat(3,500px);padding-top:20px">${Object.entries(all).map(([n,q])=>`<div style="height:660px">${sm(q,480)}<div style="margin-top:24px">${names[n]}</div></div>`).join('')}`);
+await p.setContent(`<body style="margin:0;background:#101216;color:#dfe4ea;font:700 26px sans-serif;text-align:center;display:grid;grid-template-columns:repeat(4,500px);padding-top:20px">${Object.entries(all).map(([n,q])=>`<div style="height:660px">${sm(q,480)}<div style="margin-top:24px">${names[n]}</div></div>`).join('')}`);
 await p.screenshot({path:'out/gorila-hoja.png'});
 await p.setContent(`<body style="margin:0;background:#101216;display:flex">${[.25,.42,.5,.6,.8].map(t=>sm(curl(t),300)).join('')}`);await p.screenshot({path:'out/f/mid.png',clip:{x:0,y:0,width:1500,height:350}});
 await p.setViewportSize({width:1000,height:1150});
