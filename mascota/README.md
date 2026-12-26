@@ -1,4 +1,4 @@
-# Gorilón, la mascota de Gorilón Fit (versión 2)
+# Gorilón, la mascota de Gorilón Fit (diseño aprobado)
 
 Personaje 2D original, dibujado por código como vector.
 
